@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeopardy Host Controls</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app host-app" data-host="true">
+      <header class="game-header host-header">
+        <div class="identity">
+          <img id="host-logo" class="game-logo hidden" alt="Game logo" />
+          <h1 id="host-title" class="game-title">Jeopardy!</h1>
+        </div>
+        <div class="actions host-actions">
+          <button id="open-board" class="secondary-button" type="button">
+            Open player board
+          </button>
+          <button id="reset-board" class="secondary-button" type="button">
+            Reset question tiles
+          </button>
+        </div>
+      </header>
+
+      <main class="host-main">
+        <section class="host-board-card">
+          <h2 class="section-heading">Game board (host view)</h2>
+          <div id="host-board" class="board-grid host-board" aria-label="Host game board"></div>
+        </section>
+
+        <section id="host-question-panel" class="host-question-panel hidden" aria-live="polite">
+          <div class="panel-content">
+            <header class="panel-header">
+              <h2 id="host-question-title">Question</h2>
+              <span id="host-question-value" class="panel-value"></span>
+            </header>
+            <div id="host-question-text" class="panel-question"></div>
+            <div id="host-question-answer" class="panel-answer"></div>
+            <div id="host-bonus-flag" class="panel-bonus hidden">Bonus Question</div>
+            <div class="panel-actions">
+              <button id="reveal-answer" class="primary-button" type="button">
+                Reveal answer to players
+              </button>
+              <button id="mark-correct" class="correct-button" type="button">
+                Correct
+              </button>
+              <button id="mark-wrong" class="wrong-button" type="button">
+                Wrong
+              </button>
+              <button id="close-question" class="secondary-button" type="button">
+                Close question
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="host-editor" class="host-editor"></section>
+
+        <section class="media-preview">
+          <h2 class="section-heading">Media preview</h2>
+          <audio id="host-audio-preview" class="hidden" controls></audio>
+          <p id="host-audio-label" class="file-info hidden"></p>
+          <p id="host-video-label" class="file-info hidden"></p>
+          <video id="host-video-preview" class="hidden" controls playsinline></video>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

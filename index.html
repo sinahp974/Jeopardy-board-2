@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeopardy Board</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app" data-host="false">
+      <header class="game-header">
+        <div class="identity">
+          <img id="game-logo" class="game-logo hidden" alt="Game logo" />
+          <h1 id="game-title" class="game-title">Jeopardy!</h1>
+        </div>
+        <div class="actions">
+          <button id="open-host" class="secondary-button" type="button">
+            Open host controls
+          </button>
+        </div>
+      </header>
+
+      <main class="board-area">
+        <section id="board" class="board-grid" aria-label="Game board"></section>
+      </main>
+
+      <div id="question-overlay" class="question-overlay hidden" role="dialog" aria-modal="true">
+        <div class="question-wrapper">
+          <div class="question-category" id="overlay-category"></div>
+          <div class="question-value" id="overlay-value"></div>
+          <div class="question-text" id="overlay-question"></div>
+          <div class="question-answer hidden" id="overlay-answer"></div>
+          <div class="bonus-banner hidden" id="overlay-bonus">Bonus Question!</div>
+        </div>
+      </div>
+
+      <div id="result-banner" class="result-banner hidden"></div>
+
+      <video id="result-video" class="result-video hidden" playsinline></video>
+      <audio id="theme-audio" preload="auto"></audio>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
